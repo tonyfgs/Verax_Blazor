@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VeraxShield")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2fd749fd03ac6abf930f74799c2789b1f64ab72")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+81004489e9f00397de24ad0d9a312811a4944606")]
 [assembly: System.Reflection.AssemblyProductAttribute("VeraxShield")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VeraxShield")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
