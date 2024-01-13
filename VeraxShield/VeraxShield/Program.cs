@@ -5,6 +5,7 @@ using Blazorise.Bootstrap;
 using Blazorise.Icons.FontAwesome;
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
 using VeraxShield.services.UtilisateursDataService;
 
@@ -12,11 +13,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
-// Ajout du client http par défaut :
+// Ajout du client http par dï¿½faut :
 builder.Services.AddHttpClient();
 
 // Ajout du service de gestion des utilisateurs :
-// On le met scoped, car c'est comme ça qu'est le service du localStorage alors sinon ça marche pas...
+// On le met scoped, car c'est comme ï¿½a qu'est le service du localStorage alors sinon ï¿½a marche pas...
 builder.Services.AddScoped<IUtilisateursDataService, UtilisateursDataServiceFactice>();
 
 // Ajout du service pour le Blazored LocalStorage :
@@ -31,6 +32,12 @@ builder.Services
     .AddBootstrapProviders()
     .AddFontAwesomeIcons();
 
+// Ajout de services pour l'authenfication :
+builder.Services.AddOptions();
+    builder.Services.AddAuthorizationCore();
+    builder.Services.AddScoped<DonneurEtat>();
+    builder.Services.AddScoped<AuthenticationStateProvider>(s => s.GetRequiredService<DonneurEtat>());
+    builder.Services.AddScoped<IAuthentificationService, AuthentificationService>();
 
 var app = builder.Build();
 

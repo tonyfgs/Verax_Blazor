@@ -1,0 +1,33 @@
+@using Blazorise.Components;
+@using System.ComponentModel.DataAnnotations;
+
+<h1> Se connecter</h1>
+
+<Validations @ref="Validations" Mode="ValidationMode.Auto" Model="Requete">
+    <Validation Validator="@ValidationRule.IsNotEmpty">
+
+        <Field>
+            <TextEdit Placeholder="Pseudo" @bind-Text="@Requete.Nom">
+            <Feedback>
+                 <ValidationError />
+             </Feedback>
+        </TextEdit>
+        </Field>
+    </Validation>
+
+    <Validation Validator="@ValidationRule.IsNotEmpty">
+
+        <Field>
+            <TextEdit Placeholder="Mot de passe" @bind-Text="@Requete.MotDePasse">
+            <Feedback>
+                 <ValidationError />
+             </Feedback>
+        </TextEdit>
+        </Field>
+    </Validation>
+
+    <Button Color="Color.Primary" Clicked="@OnSubmit">Connexion</Button>
+
+    <label class="text-danger">@Erreur</label>
+
+</Validations>
