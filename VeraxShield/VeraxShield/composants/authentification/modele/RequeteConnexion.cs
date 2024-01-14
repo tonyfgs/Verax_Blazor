@@ -4,10 +4,10 @@ namespace VeraxShield.composants.formulaires.modeles
 {
     public class RequeteConnexion
     {
-        [Required]
+        [Required(ErrorMessage="le champ est obligatoire !")]
         public string MotDePasse { get; set; }
 
-        [Required]
+        [Required(ErrorMessage="le champ est obligatoire !")]
         public string Nom { get; set; }
     }
 }

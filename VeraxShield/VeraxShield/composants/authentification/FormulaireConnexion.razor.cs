@@ -33,6 +33,7 @@ namespace VeraxShield.composants.authentification
                 {
                     await DonneurEtat.Connexion(this.Requete);
                     NavigationManager.NavigateTo("/");
+                    
                 } catch (Exception ex)
                 {
                     this.Erreur = ex.Message;

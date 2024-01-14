@@ -1,33 +1,55 @@
 @using Blazorise.Components;
 @using System.ComponentModel.DataAnnotations;
 
-<h1> Se connecter</h1>
+<head>
+    <link rel="stylesheet" href="css/composants/authentification/FormulaireConnexion.css" />
+</head>
 
-<Validations @ref="Validations" Mode="ValidationMode.Auto" Model="Requete">
-    <Validation Validator="@ValidationRule.IsNotEmpty">
+<div class="connexion-container">
 
-        <Field>
-            <TextEdit Placeholder="Pseudo" @bind-Text="@Requete.Nom">
-            <Feedback>
-                 <ValidationError />
-             </Feedback>
-        </TextEdit>
-        </Field>
-    </Validation>
+    <h1 class="title-spacing"> Se connecter</h1>
 
-    <Validation Validator="@ValidationRule.IsNotEmpty">
 
-        <Field>
-            <TextEdit Placeholder="Mot de passe" @bind-Text="@Requete.MotDePasse">
-            <Feedback>
-                 <ValidationError />
-             </Feedback>
-        </TextEdit>
-        </Field>
-    </Validation>
+    <Validations @ref="Validations" Mode="ValidationMode.Manual" Model="Requete">
 
-    <Button Color="Color.Primary" Clicked="@OnSubmit">Connexion</Button>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2">Pseudo</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez votre pseudo" @bind-Text="@Requete.Nom">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-    <label class="text-danger">@Erreur</label>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2">Mot de passe</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez votre mot de passe" @bind-Text="@Requete.MotDePasse">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-</Validations>
+        <div class="btn-container">
+            <Button Class="btn-se-connecter" Clicked="@OnSubmit">Se connecter</Button>
+            <Button Class="btn-s-inscrire" Clicked="@OnSubmit">S'inscrire</Button>
+        </div>
+
+
+        <label class="text-danger">@Erreur</label>
+
+    </Validations>
+
+</div>
