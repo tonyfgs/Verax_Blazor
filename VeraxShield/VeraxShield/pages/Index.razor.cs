@@ -19,5 +19,10 @@ namespace VeraxShield.pages
         {
             NavigationManager.NavigateTo("/connexion");
         }
+
+        private async Task NavBar()
+        {
+            NavigationManager.NavigateTo("/NavBar");
+        }
     }
 }

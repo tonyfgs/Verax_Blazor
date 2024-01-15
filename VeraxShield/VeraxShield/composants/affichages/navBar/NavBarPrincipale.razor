@@ -1,0 +1,42 @@
+﻿@page "/NavBar"
+
+<h3>NavBarPrincipale</h3>
+
+
+<Bar Breakpoint="Breakpoint.Desktop"
+     Background="Background.Light"
+     ThemeContrast="ThemeContrast.Light">
+    <BarBrand>
+        VeraxShield
+    </BarBrand>
+    <BarToggler />
+    <BarMenu>
+        <BarStart>
+            <BarItem>
+                <BarLink To="#home">Utilisateurs</BarLink>
+            </BarItem>
+            <BarItem>
+                <BarLink To="#docs">Articles</BarLink>
+                @* <BarDropdown>
+                    <BarDropdownToggle>Dropdown</BarDropdownToggle>
+                    <BarDropdownMenu>
+                    <BarDropdownItem>Action</BarDropdownItem>
+                    <BarDropdownDivider />
+                    <BarDropdownItem>Another action</BarDropdownItem>
+                    </BarDropdownMenu>
+                </BarDropdown> *@
+            </BarItem>
+            <BarItem>
+                <BarLink To="#docs">Modérateurs</BarLink>
+            </BarItem>
+        </BarStart>
+        <BarBrand>
+            role/nom
+        </BarBrand>
+        <BarEnd>
+            <BarItem>
+                <Button Color="Color.Primary">Deconnexion</Button>
+            </BarItem>
+        </BarEnd>
+    </BarMenu>
+</Bar>
