@@ -19,17 +19,26 @@
          <DataGridColumn Field="@nameof(Utilisateur.Pseudo)" Caption="Pseudo" Sortable="false" />
          <DataGridColumn Field="@nameof(Utilisateur.Prenom)" Caption="Prenom" Editable />
          <DataGridColumn Field="@nameof(Utilisateur.Nom)" Caption="Nom" Editable />
-         <DataGridColumn Field="@nameof(Utilisateur.IsBan)" Caption="Banissement" Editable />
+         <DataGridColumn Field="@nameof(Utilisateur.IsBan)" Caption="Banissement" Editable>
+            <DisplayTemplate>
+
+                @if (context.IsBan) {
+                    <Badge Color="Color.Danger" Pill>Ban</Badge>
+                } else {
+                    <Badge Color="Color.Success" Pill>Valide</Badge>
+                }
+
+            </DisplayTemplate>
+         </DataGridColumn>
 
         <DataGridColumn Field="@nameof(Utilisateur.Pseudo)" Caption="Gerer">
         <DisplayTemplate>
             <button type="button" class="btn btn-primary" @onclick="() => onClickBoutonSuppression(context.Pseudo)"><i class="fa fa-trash"></i> Supprimer</button>
-            <button type="button" class="btn btn-primary" @onclick="() => onClickBoutonModification(context.Pseudo)"><i class="fa fa-trash"></i> Modifier</button>
+            <button type="button" class="btn btn-primary" @onclick="() => onClickBoutonModification(context.Pseudo)"><i class="fa fa-pencil"></i> Modifier</button>
         </DisplayTemplate>
+        
     </DataGridColumn>
-
     </DataGridColumns>
-
     <PageButtonTemplate>
 
         <Span TextColor="TextColor.Success">

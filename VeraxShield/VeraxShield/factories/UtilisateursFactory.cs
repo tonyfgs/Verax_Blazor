@@ -32,5 +32,16 @@ namespace VeraxShield.factories
 
             return temp;
         }
+
+        public static Utilisateur toUtilisateur(AppUtilisateur appUtilisateur)
+        {
+            return new Utilisateur(appUtilisateur.Pseudo, appUtilisateur.Nom, appUtilisateur.Prenom,
+                appUtilisateur.Roles[0], appUtilisateur.MotDePasse, appUtilisateur.Mail, false);
+        }
+
+        public static AppUtilisateur toAppUtilisateur(Utilisateur u)
+        {
+            return new AppUtilisateur(u.Pseudo, u.Nom, u.Prenom, u.Mail, u.Mdp, u.Role);
+        }
     }    
 }

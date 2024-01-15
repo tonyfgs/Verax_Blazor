@@ -13,5 +13,14 @@ namespace VeraxShield.composants.formulaires.modeles
 
         [Required]
         public string Nom { get; set; }
+
+        [Required]
+        public string Prenom {get; set;}
+
+        [Required]
+        public string Pseudo { get; set; }
+
+        [Required]
+        public string Mail { get; set;}
     }
 }

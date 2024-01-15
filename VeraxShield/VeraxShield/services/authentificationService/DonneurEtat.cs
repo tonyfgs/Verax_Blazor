@@ -22,7 +22,7 @@ public class DonneurEtat : AuthenticationStateProvider
 
             if (userInfo.EstAuthentifie)
             {
-                var claims = new[] { new Claim(ClaimTypes.Name, this._utilisateurCourant.Nom) }.Concat(this._utilisateurCourant.Claims.Select(c => new Claim(c.Key, c.Value)));
+                var claims = new[] { new Claim(ClaimTypes.Name, this._utilisateurCourant.Pseudo) }.Concat(this._utilisateurCourant.Claims.Select(c => new Claim(c.Key, c.Value)));
                 identite = new ClaimsIdentity(claims, "Server authentication");
             }
         }
@@ -49,7 +49,7 @@ public class DonneurEtat : AuthenticationStateProvider
         this._serviceAuthentification.Connexion(requete);
 
         // No error - Login the user
-        var user = this._serviceAuthentification.GetUtilisateur(requete.Nom);
+        var user = this._serviceAuthentification.GetUtilisateur(requete.Pseudo);
         this._utilisateurCourant = user;
 
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());

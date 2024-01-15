@@ -8,6 +8,6 @@ namespace VeraxShield.composants.formulaires.modeles
         public string MotDePasse { get; set; }
 
         [Required(ErrorMessage="le champ est obligatoire !")]
-        public string Nom { get; set; }
+        public string Pseudo { get; set; }
     }
 }
