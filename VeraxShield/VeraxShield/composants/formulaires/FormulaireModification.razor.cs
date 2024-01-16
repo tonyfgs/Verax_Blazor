@@ -1,3 +1,4 @@
+using Blazorise;
 using Microsoft.AspNetCore.Components;
 using VeraxShield.composants.formulaires.modeles;
 using VeraxShield.factories;
@@ -10,6 +11,9 @@ namespace VeraxShield.composants.formulaires
     {
         [Parameter]
         public Utilisateur Utilisateur {get; set;}
+
+        [Parameter]
+        public Validations Validations {get; set;}
 
         public FormulaireAjoutModele Modele {get; set;}
 
@@ -24,21 +28,14 @@ namespace VeraxShield.composants.formulaires
            
             if (this.Utilisateur != null)
             {
-                Console.WriteLine("Le mec encore trouvé : " +  this.Utilisateur.Pseudo);
                 Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
                 this.Modele = UtilisateursFactory.toModele(this.Utilisateur);
             } else
             {
-                Console.WriteLine("Le mec nul cette fois...");
                 Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
                 this.Modele = UtilisateursFactory.toModele(temp);
             }
-            
 
-            
-
-
-            Console.WriteLine("Fin du onParameterEnfant");
             await base.OnParametersSetAsync();
         }
 
@@ -48,6 +45,11 @@ namespace VeraxShield.composants.formulaires
             Utilisateur temp = UtilisateursFactory.toUtilisateur(this.Modele);
             await this.utilisateursDataService.MettreAJourUtilisateur(temp);
 
+            this.NavigationManager.NavigateTo("/utilisateurs/liste");
+        }
+
+        protected async Task OnAnnulation()
+        {
             this.NavigationManager.NavigateTo("/utilisateurs/liste");
         }
     }
