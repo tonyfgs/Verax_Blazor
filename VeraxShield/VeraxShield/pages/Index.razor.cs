@@ -19,5 +19,10 @@ namespace VeraxShield.pages
         {
             NavigationManager.NavigateTo("/connexion");
         }
+
+        private void RetourVerax()
+        {
+            NavigationManager.NavigateTo("https://www.verax.com");
+        }
     }
 }
