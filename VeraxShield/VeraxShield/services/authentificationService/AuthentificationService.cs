@@ -6,13 +6,9 @@ public class AuthentificationService : IAuthentificationService
 {
 
     private static readonly List<AppUtilisateur> utilisateursApplication;
-    private static IUtilisateursDataService _utilisateursDataService {  get; set; }
-
-
-
+   
     static AuthentificationService() 
     {
-
         utilisateursApplication = new List<AppUtilisateur>();
         utilisateursApplication.Add(new AppUtilisateur("Admin", "Compte", "Admin", "compte@admin.fr", "Admin", "admin"));
     }
