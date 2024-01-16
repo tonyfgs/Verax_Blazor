@@ -8,19 +8,18 @@
 
 
 <Bar Breakpoint="Breakpoint.Desktop"
-     Background="Background.Light"
-     ThemeContrast="ThemeContrast.Light">
+     class="bar-container">
     <BarBrand>
-        VeraxShield
+        <img class="logo" src="/ressources/images/logo/logo.png" Text="Logo de Verax" Fluid />
     </BarBrand>
     <BarToggler />
     <BarMenu>
         <BarStart>
             <BarItem>
-                <BarLink To="#home">Utilisateurs</BarLink>
+                <BarLink @onclick="@NavUtilisateurs">Utilisateurs</BarLink>
             </BarItem>
             <BarItem>
-                <BarLink To="#docs">Articles</BarLink>
+                <BarLink @onclick="@NavArticles">Articles</BarLink>
                 @* <BarDropdown>
                     <BarDropdownToggle>Dropdown</BarDropdownToggle>
                     <BarDropdownMenu>
@@ -31,7 +30,7 @@
                 </BarDropdown> *@
             </BarItem>
             <BarItem>
-                <BarLink To="#docs">Modérateurs</BarLink>
+                <BarLink @onclick="@NavModerateurs">Modérateurs</BarLink>
             </BarItem>
         </BarStart>
         <BarBrand>

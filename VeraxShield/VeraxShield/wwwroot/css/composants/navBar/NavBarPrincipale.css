@@ -1,3 +1,13 @@
-﻿body {
-    
+﻿body{
+    color : snow;
 }
+
+.bar-container{
+    background-color : black;
+}
+
+.logo{
+    width : 80px;
+}
+
+
