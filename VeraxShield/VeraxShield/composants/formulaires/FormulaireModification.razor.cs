@@ -28,7 +28,7 @@ namespace VeraxShield.composants.formulaires
            
             if (this.Utilisateur != null)
             {
-                Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
+                //Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
                 this.Modele = UtilisateursFactory.toModele(this.Utilisateur);
             } else
             {
