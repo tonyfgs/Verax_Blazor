@@ -78,5 +78,10 @@ namespace VeraxShield.composants.affichages.utilisateurs
 			this.utilisateurSelectionne = await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
 			this.modifierUtilisateur();
 		}
+
+		public async Task boutonclick()
+		{
+			NavigationManager.NavigateTo("/utilisateurs/ajouter");
+		}
     }
 }

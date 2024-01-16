@@ -4,9 +4,22 @@
 @page "/utilisateurs/liste"
 @attribute [Authorize(Roles = "admin, modo")]
 
-<h1>Utilisateurs de Verax</h1>
+<head>
+    <link rel="stylesheet" href="css/pages/utilisateurs/listeUtilisateurs.css">
+</head
 
-<DatagridUtilisateurs/>
+<body
+	<div class="center-box lightBlueBG">
+		<h1> Utilisateurs de Verax</h1>
+		<p class="margin10">Vous retrouverez ici les utilisateurs de Verax ainsi que les actions associées </p>
+	</div>
+	
+	<div class="dataGrid"><DatagridUtilisateurs/></div>
+	
+
+</body>
+
+
 
 
 
