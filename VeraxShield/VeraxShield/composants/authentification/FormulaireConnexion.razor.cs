@@ -23,6 +23,7 @@ namespace VeraxShield.composants.authentification
         protected override async Task OnInitializedAsync()
         {
             this.Requete = new RequeteConnexion();
+            await base.OnInitializedAsync();
         }
 
         public async Task OnSubmit()

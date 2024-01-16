@@ -51,10 +51,10 @@ public class DonneurEtat : AuthenticationStateProvider
 
     public async Task Connexion(RequeteConnexion requete)
     {
-        this._serviceAuthentification.Connexion(requete);
+        await this._serviceAuthentification.Connexion(requete);
 
         // No error - Login the user
-        var user = this._serviceAuthentification.GetUtilisateur(requete.Pseudo);
+        var user = await this._serviceAuthentification.GetUtilisateur(requete.Pseudo);
         this._utilisateurCourant = user;
 
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
@@ -68,14 +68,11 @@ public class DonneurEtat : AuthenticationStateProvider
 
     public async Task Inscription(RequeteInscription requete)
     {
-        this._serviceAuthentification.Inscription(requete);
+        await this._serviceAuthentification.Inscription(requete);
 
         // No error - Login the user
-        var user = this._serviceAuthentification.GetUtilisateur(requete.Nom);
+        var user = await this._serviceAuthentification.GetUtilisateur(requete.Nom);
         this._utilisateurCourant = user;
-
-        Utilisateur temp = UtilisateursFactory.toUtilisateur(user);
-        await this._utilisateursDataService.AjouterUtilisateur(temp);
 
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
     }
