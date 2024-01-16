@@ -41,5 +41,10 @@ namespace VeraxShield.composants.authentification
                 }
             }           
         }
+
+        public async Task RedirectionInscription()
+        {
+            this.NavigationManager.NavigateTo("/inscription");
+        }
     }  
 }

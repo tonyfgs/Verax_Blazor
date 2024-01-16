@@ -11,6 +11,7 @@ public class AuthentificationService : IAuthentificationService
    
     public AuthentificationService(IUtilisateursDataService utilisateursDataService) 
     {
+        Console.WriteLine("Passage dans le constructeur !");
         this._utilisateursDataService = utilisateursDataService;
         this.UtilisateursApplication = new List<Utilisateur>();
     }
@@ -52,7 +53,7 @@ public class AuthentificationService : IAuthentificationService
          await this._utilisateursDataService.AjouterUtilisateur(new Utilisateur(requete.Pseudo, requete.Nom, requete.Prenom, "invite",
              requete.MotDePasse, requete.Mail,  false));
         
-        await this.MajUtilisateurs();
+         await this.MajUtilisateurs();
     }
 
     public async Task MajUtilisateurs()

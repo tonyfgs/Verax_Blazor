@@ -8,7 +8,7 @@ using VeraxShield.services.UtilisateursDataService;
 public class DonneurEtat : AuthenticationStateProvider
 {
     private IAuthentificationService _serviceAuthentification;
-    private UtilisateurCourant _utilisateurCourant;
+    public UtilisateurCourant _utilisateurCourant;
     private IUtilisateursDataService _utilisateursDataService;
 
     public DonneurEtat(IAuthentificationService service, IUtilisateursDataService utilisateursDataService)
@@ -71,9 +71,10 @@ public class DonneurEtat : AuthenticationStateProvider
         await this._serviceAuthentification.Inscription(requete);
 
         // No error - Login the user
-        var user = await this._serviceAuthentification.GetUtilisateur(requete.Nom);
-        this._utilisateurCourant = user;
+        // var user = await this._serviceAuthentification.GetUtilisateur(requete.Nom);
+        // this._utilisateurCourant = user;
 
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
     }
+
 }
