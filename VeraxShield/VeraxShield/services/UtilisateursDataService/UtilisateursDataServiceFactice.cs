@@ -111,6 +111,12 @@ namespace VeraxShield.services.UtilisateursDataService
 			await this.AjouterUtilisateur(u);
         }
 
+		public async Task MettreAJourUtilisateur(Utilisateur ancienneVersion, Utilisateur nouvelleVersion)
+		{
+			await this.SupprimerUtilisateur(ancienneVersion);
+			await this.AjouterUtilisateur(nouvelleVersion);
+		}
+
 		private async Task<List<Utilisateur>> getUtilisateursFromJson(String cheminVersJson)
 		{
 			List<Utilisateur> utilisateursDeserialise = new List<Utilisateur> ();

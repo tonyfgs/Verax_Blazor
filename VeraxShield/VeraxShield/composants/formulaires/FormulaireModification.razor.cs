@@ -42,10 +42,21 @@ namespace VeraxShield.composants.formulaires
         
         protected async Task modifierUtilisateur()
         {
-            Utilisateur temp = UtilisateursFactory.toUtilisateur(this.Modele);
-            await this.utilisateursDataService.MettreAJourUtilisateur(temp);
+            if (await this.Validations.ValidateAll())
+            {
+                Utilisateur temp = UtilisateursFactory.toUtilisateur(this.Modele);
 
-            this.NavigationManager.NavigateTo("/utilisateurs/liste");
+                if (this.Utilisateur.Pseudo != this.Modele.Pseudo)
+                {
+                    await this.utilisateursDataService.MettreAJourUtilisateur(this.Utilisateur, temp);
+                }
+                else
+                {
+                    await this.utilisateursDataService.MettreAJourUtilisateur(temp);
+                }
+                
+                this.NavigationManager.NavigateTo("/utilisateurs/liste");
+            }
         }
 
         protected async Task OnAnnulation()

@@ -83,6 +83,14 @@
             </Validation>
         </div>
 
+        <div>
+            <Validation>
+                <Switch TValue="bool" @bind-Checked="@Modele.IsBan" Color="Color.Primary">Utilisateur banni</Switch>
+            </Validation>
+        </div>
+
+        
+
         <div class="btn-container">
             <Button Class="btn-se-connecter" Clicked="@modifierUtilisateur">
                 <Icon Name="Blazorise.Icons.FontAwesome.FontAwesomeIcons.CheckCircle" />
