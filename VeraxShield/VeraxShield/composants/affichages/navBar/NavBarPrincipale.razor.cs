@@ -4,6 +4,8 @@ namespace VeraxShield.composants.affichages.navBar
 {
     public partial class NavBarPrincipale
     {
+        [Inject]
+        private DonneurEtat DonneurEtat { get; set; }
 
         [Inject]
         private NavigationManager NavigationManager { get; set; }

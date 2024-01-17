@@ -7,6 +7,8 @@ public class DonneurEtat : AuthenticationStateProvider
     private IAuthentificationService _serviceAuthentification;
     private UtilisateurCourant _utilisateurCourant;
 
+    public string NomUtilisateur => _utilisateurCourant?.Nom;
+
     public DonneurEtat(IAuthentificationService service)
     {
         this._serviceAuthentification = service;

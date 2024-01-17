@@ -1,45 +1,36 @@
 ﻿@page "/NavBar"
+@inherits LayoutComponentBase
 
 <head>
     <link rel="stylesheet" href="css/composants/navBar/NavBarPrincipale.css" />
 </head>
 
-<h3>NavBarPrincipale</h3>
-
-
-<Bar Breakpoint="Breakpoint.Desktop"
-     class="bar-container">
+<Bar Breakpoint="Breakpoint.Desktop" class="bar-container">
     <BarBrand>
         <img class="logo" src="/ressources/images/logo/logo.png" Text="Logo de Verax" Fluid />
     </BarBrand>
     <BarToggler />
-    <BarMenu>
-        <BarStart>
-            <BarItem>
-                <BarLink @onclick="@NavUtilisateurs">Utilisateurs</BarLink>
-            </BarItem>
-            <BarItem>
-                <BarLink @onclick="@NavArticles">Articles</BarLink>
-                @* <BarDropdown>
-                    <BarDropdownToggle>Dropdown</BarDropdownToggle>
-                    <BarDropdownMenu>
-                    <BarDropdownItem>Action</BarDropdownItem>
-                    <BarDropdownDivider />
-                    <BarDropdownItem>Another action</BarDropdownItem>
-                    </BarDropdownMenu>
-                </BarDropdown> *@
-            </BarItem>
-            <BarItem>
-                <BarLink @onclick="@NavModerateurs">Modérateurs</BarLink>
-            </BarItem>
-        </BarStart>
-        <BarBrand>
-            role/nom
-        </BarBrand>
-        <BarEnd>
-            <BarItem>
-                <Button Color="Color.Primary">Deconnexion</Button>
-            </BarItem>
-        </BarEnd>
+    <BarMenu class="bar-menu">
+        <BarItem>
+            <BarLink class="bar-link" @onclick="@NavUtilisateurs">Utilisateurs</BarLink>
+        </BarItem>
+        <BarItem>
+            <BarLink class="bar-link" @onclick="@NavArticles">Articles</BarLink>
+        </BarItem>
+        <BarItem>
+            <BarLink class="bar-link" @onclick="@NavModerateurs">Modérateurs</BarLink>
+        </BarItem>
     </BarMenu>
+    <BarEnd>
+        <BarItem class="bar-role">
+            @DonneurEtat.NomUtilisateur
+        </BarItem>
+        <BarItem>
+            <Button Color="Color.Primary">Deconnexion</Button>
+        </BarItem>
+    </BarEnd>
 </Bar>
+
+
+
+@Body
