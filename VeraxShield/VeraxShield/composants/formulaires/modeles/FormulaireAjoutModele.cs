@@ -16,7 +16,7 @@ namespace VeraxShield.composants.formulaires.modeles
 
         [Required]
         [StringLength(20, ErrorMessage = "Le nom ne doit pas dépasser 20 caractères !")]
-        [RegularExpression("^[a-zA-Z]+$", ErrorMessage = "Le prénom doit contenir uniquement des lettres.")]
+        [RegularExpression("^[a-zA-Z]+$", ErrorMessage = "Le nom doit contenir uniquement des lettres.")]
         public String Nom {  get; set; }
 
         [Required]
