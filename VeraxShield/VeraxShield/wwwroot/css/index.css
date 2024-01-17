@@ -3,7 +3,7 @@
 */
 
 body {
-    background-color: #afc1db;
+    background-color: white;
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
@@ -15,7 +15,7 @@ header {
     text-align: center;
     padding: 10px;
     margin: 0;
-    background-color:white;
+    background-color: #afc1db;
 }
 
 main {
@@ -27,7 +27,7 @@ main {
 }
 
 .center-box {
-    background-color: white;
+    background-color: #afc1db;
     padding: 20px;
     text-align: center;
     border-radius: 10px;
@@ -35,6 +35,9 @@ main {
 
 .button-container {
     margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .btn-link {
@@ -46,13 +49,13 @@ main {
     border-radius: 5px;
     display: block;
     cursor: pointer;
+    width:100%;
 }
 
     .btn-link:hover {
-        background-color: #afc1db;
+        background-color: white;
         color: #053679;
     }
-
 
     /*Authorized
     ---------------------------------------------------
@@ -72,10 +75,10 @@ main {
     }
 
 .home-center-box {
-    background-color: white;
+    background-color: #afc1db;
     padding: 40px;
     text-align: center;
     border-radius: 10px;
     width: 80%;
-
 }
+
