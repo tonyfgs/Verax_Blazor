@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Components;
+using VeraxShield.composants.affichages.utilisateurs;
 using VeraxShield.modele.utilisateurs;
 using VeraxShield.services.UtilisateursDataService;
 
@@ -7,15 +8,13 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
 {
     public class PseudoCorrectAttribute : ValidationAttribute
     {
-        public static List<Utilisateur> TouslesUtilisateurs {get; set;}
-
 
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
             bool pseudoExisteDeja = false;
             var pseudo = (string)value;
 
-            foreach (Utilisateur u in PseudoCorrectAttribute.TouslesUtilisateurs)
+            foreach (Utilisateur u in DatagridUtilisateurs.Utilisateurs)
             {
                 if (u.Pseudo == pseudo)
                 {
@@ -29,11 +28,6 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
             }
 
             return ValidationResult.Success;
-        }
-
-        public static void Initialiser(List<Utilisateur> liste)
-        {
-            PseudoCorrectAttribute.TouslesUtilisateurs = liste;
         }
     }
 }
