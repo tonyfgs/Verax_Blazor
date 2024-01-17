@@ -22,13 +22,18 @@ namespace VeraxShield.composants.affichages.navBar
 
         private async Task NavModerateurs()
         {
-            NavigationManager.NavigateTo("/utilisateurs/liste");
+            NavigationManager.NavigateTo("/moderateurs/liste");
         }
 
         private async Task Deconnecter()
         {
             await DonneurEtat.Deconnexion();
             NavigationManager.NavigateTo("/connexion");
+        }
+
+        private async Task NavAccueil()
+        {
+            NavigationManager.NavigateTo("/");
         }
     }
 }
