@@ -6,7 +6,6 @@
     color : white;
     margin : 0;
 }
-/* NavBarPrincipale.css */
 
 .bar-container {
     display : flex;
@@ -19,7 +18,7 @@
     display : flex;
     justify-content : space-around;
     align-items : center;
-    flex-grow : 1; /* Permet à la bar-menu de prendre tout l'espace disponible */
+    flex-grow : 1; 
 }
 
 

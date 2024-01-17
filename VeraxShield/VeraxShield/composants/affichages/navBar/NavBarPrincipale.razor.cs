@@ -24,5 +24,11 @@ namespace VeraxShield.composants.affichages.navBar
         {
             NavigationManager.NavigateTo("/utilisateurs/liste");
         }
+
+        private async Task Deconnecter()
+        {
+            await DonneurEtat.Deconnexion();
+            NavigationManager.NavigateTo("/connexion");
+        }
     }
 }
