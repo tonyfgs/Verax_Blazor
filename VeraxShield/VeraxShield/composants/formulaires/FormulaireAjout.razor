@@ -1,58 +1,115 @@
-﻿
-<EditForm Model="@Modele" OnValidSubmit="@ajouterUtilisateur">
+﻿@using Blazorise.Components
+@using System.ComponentModel.DataAnnotations;
 
-    <DataAnnotationsValidator />
-    <Microsoft.AspNetCore.Components.Forms.ValidationSummary />
+<head>
+    <link rel="stylesheet" href="css/composants/formulaires/FormulaireAjout.css" />
+</head>
 
-    <p>
-        <label for="pseudo">
-            Pseudo : 
-            <InputText id="pseudo" @bind-Value="Modele.Pseudo" />
-        </label>
-    </p>
+<div class="formulaire-conteneur">
 
-    <p>
-        <label for="prenom">
-            Prénom : 
-            <InputText id="prenom" @bind-Value="Modele.Prenom" />
-        </label>
-    </p>
+    <h1 class="title-spacing"> Ajouter un utilisateur </h1>
 
-    <p>
-        <label for="nom">
-            Nom :
-            <InputText id="nom" @bind-Value="Modele.Nom" />
-        </label>
-    </p>
+    <Validations @ref="Validations" Mode="ValidationMode.Manual" Model="Modele">
 
-    <p>
-        <label for="role">
-            Role : 
-            <InputText id="role" @bind-Value="Modele.Role" />
-        </label>
-    </p>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2" Class="field-label">Pseudo</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez son pseudo" @bind-Text="@Modele.Pseudo">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-    <p>
-        <label for="mail">
-            Email :
-            <InputText id="mail" @bind-Value="Modele.Mail" />
-        </label>
-    </p>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2" Class="field-label">Prenom</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez son prénom" @bind-Text="@Modele.Prenom">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-    <p>
-        <label for="mdp">
-            Mot de passe :
-            <InputText id="mdp" @bind-Value="Modele.Mdp" />
-        </label>
-    </p>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2" Class="field-label">Nom</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez son nom" @bind-Text="@Modele.Nom">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-    <p>
-        <label>
-            Utilisateur banni :
-            <InputCheckbox @bind-Value="Modele.IsBan" />
-        </label>
-    </p>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2" Class="field-label">Mail</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez son mail" @bind-Text="@Modele.Mail">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-    <button Type="Submit">Valider la création</button>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2" Class="field-label">Role</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez son role" @bind-Text="@Modele.Role">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
 
-</EditForm>
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2" Class="field-label">Mot de passe</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez son mot de passe" @bind-Text="@Modele.Mdp">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
+
+        <div class="btn-container">
+            <Button Class="btn-se-connecter" Clicked="@OnSubmit">
+                <Icon Name="Blazorise.Icons.FontAwesome.FontAwesomeIcons.CheckCircle" />
+                Ajouter</Button>
+            <Button Class="btn-s-inscrire" Clicked="@OnAnnulation">
+                <Icon Name="Blazorise.Icons.FontAwesome.FontAwesomeIcons.Reply" />
+                Annuler</Button>
+        </div>
+
+    </Validations>
+
+</div>

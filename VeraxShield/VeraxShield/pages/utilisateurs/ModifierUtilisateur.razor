@@ -1,18 +1,12 @@
 @page "/utilisateurs/modifier/{pseudo}"
 
-<h1> Modifier l'utilisateur </h1>
-
 <head>
     <link rel="stylesheet" href="css/pages/utilisateurs/ModifierUtilisateur.css">
 </head>
 
-<FormulaireModification Utilisateur="@Utilisateur" />
-
-<div class="test">
-    <VeraxShield.composants.authentification.FormulaireInscription>
-
-</VeraxShield.composants.authentification.FormulaireInscription>
-
+<div class="container">
+    <div class="formulaire-modification">
+        <FormulaireModification  Utilisateur="@Utilisateur"/>
+    </div>
+    
 </div>
-
-

@@ -12,7 +12,7 @@ namespace VeraxShield.composants.affichages.utilisateurs
         [Inject]
 		private IUtilisateursDataService utilisateursDataService { get; set; }
 
-		public List<Utilisateur> Utilisateurs { get; set; }
+		public static List<Utilisateur> Utilisateurs { get; set; }
 
 		[Inject]
 		private NavigationManager NavigationManager { get; set; }
@@ -20,7 +20,7 @@ namespace VeraxShield.composants.affichages.utilisateurs
 		[Inject]
 		private DonneurEtat DonneurEtat {get; set;}
 
-		private Utilisateur? utilisateurSelectionne;
+		public static Utilisateur? UtilisateurSelectionne;
 
 		[Parameter]
 		public ModalSuppressionUtilisateur Modal {get; set;}
@@ -29,28 +29,28 @@ namespace VeraxShield.composants.affichages.utilisateurs
 		{
             //await this.utilisateursDataService.resetDataUtilisateurs();
 
-			this.utilisateurSelectionne = null;
-            this.Utilisateurs = await this.utilisateursDataService.getAllUtilisateurs();
+			DatagridUtilisateurs.UtilisateurSelectionne = null;
+            DatagridUtilisateurs.Utilisateurs = await this.utilisateursDataService.getAllUtilisateurs();
 			await base.OnInitializedAsync();
 		}
 
         private async Task HandleUtilisateurSupprime()
         {
-            this.Utilisateurs = await this.utilisateursDataService.getAllUtilisateurs();
+            DatagridUtilisateurs.Utilisateurs = await this.utilisateursDataService.getAllUtilisateurs();
             StateHasChanged(); // Actualiser la vue
         }
 
 		public async Task fermetureModal(bool val) {
 
 			if (val) {
-				await this.supprimerUtilisateur(this.utilisateurSelectionne);
+				await this.supprimerUtilisateur(DatagridUtilisateurs.UtilisateurSelectionne);
 			}
 		}
 
 		public async Task supprimerUtilisateur(Utilisateur u)
 		{
 			await this.utilisateursDataService.SupprimerUtilisateur(u);
-			this.Utilisateurs = await this.utilisateursDataService.getAllUtilisateurs();
+			DatagridUtilisateurs.Utilisateurs = await this.utilisateursDataService.getAllUtilisateurs();
 			
 			this.NavigationManager.NavigateTo("/utilisateurs/liste");
 		}
@@ -64,16 +64,16 @@ namespace VeraxShield.composants.affichages.utilisateurs
 
 		public void modifierUtilisateur()
 		{
-			if (this.utilisateurSelectionne != null)
+			if (DatagridUtilisateurs.UtilisateurSelectionne != null)
 			{
-				this.NavigationManager.NavigateTo("/utilisateurs/modifier/" + utilisateurSelectionne.Pseudo);
+				this.NavigationManager.NavigateTo("/utilisateurs/modifier/" + DatagridUtilisateurs.UtilisateurSelectionne.Pseudo);
 			}
 		}
 
 		public async Task onClickBoutonSuppression(String Pseudo)
 		{
-			this.utilisateurSelectionne = await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
-			if (this.DonneurEtat._utilisateurCourant.Pseudo != this.utilisateurSelectionne.Pseudo)
+			DatagridUtilisateurs.UtilisateurSelectionne= await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
+			if (this.DonneurEtat._utilisateurCourant.Pseudo != DatagridUtilisateurs.UtilisateurSelectionne.Pseudo)
 			{
 				await this.afficherModal();
 			}
@@ -81,7 +81,7 @@ namespace VeraxShield.composants.affichages.utilisateurs
 
 		public async Task onClickBoutonModification(String Pseudo)
 		{
-			this.utilisateurSelectionne = await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
+			DatagridUtilisateurs.UtilisateurSelectionne = await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
 			this.modifierUtilisateur();
 		}
 

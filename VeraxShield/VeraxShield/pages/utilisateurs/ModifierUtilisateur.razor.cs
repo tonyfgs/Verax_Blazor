@@ -14,7 +14,7 @@ namespace VeraxShield.pages.utilisateurs
         [Inject]
         private IUtilisateursDataService utilisateursDataService {get; set;}
 
-        private Utilisateur utilisateur {get; set;}
+        //private Utilisateur utilisateur {get; set;}
 
         protected override async Task OnInitializedAsync()
 		{

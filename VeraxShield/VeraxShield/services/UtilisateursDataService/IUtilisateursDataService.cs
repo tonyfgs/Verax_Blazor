@@ -14,6 +14,7 @@ namespace VeraxShield.services.UtilisateursDataService
 		public Task SupprimerUtilisateur(Utilisateur u);
 
 		public Task MettreAJourUtilisateur(Utilisateur u);
+		public Task MettreAJourUtilisateur(Utilisateur ancienneVersion, Utilisateur nouvelleVersion);
 
 		public Task<Utilisateur> getUtilisateurFromPseudo(String pseudo);
 	}

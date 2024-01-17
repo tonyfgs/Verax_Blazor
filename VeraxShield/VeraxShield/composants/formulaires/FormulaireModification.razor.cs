@@ -1,5 +1,7 @@
+using Blazorise;
 using Microsoft.AspNetCore.Components;
 using VeraxShield.composants.formulaires.modeles;
+using VeraxShield.composants.formulaires.modeles.attributsValidationCustoms;
 using VeraxShield.factories;
 using VeraxShield.modele.utilisateurs;
 using VeraxShield.services.UtilisateursDataService;
@@ -11,6 +13,9 @@ namespace VeraxShield.composants.formulaires
         [Parameter]
         public Utilisateur Utilisateur {get; set;}
 
+        [Parameter]
+        public Validations Validations {get; set;}
+
         public FormulaireAjoutModele Modele {get; set;}
 
         [Inject]
@@ -21,33 +26,43 @@ namespace VeraxShield.composants.formulaires
 
         protected override async Task OnParametersSetAsync()
         {
-           
+           //PseudoCorrectAttribute.Initialiser(await this.utilisateursDataService.getAllUtilisateurs());
+
             if (this.Utilisateur != null)
             {
-                Console.WriteLine("Le mec encore trouvé : " +  this.Utilisateur.Pseudo);
                 Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
                 this.Modele = UtilisateursFactory.toModele(this.Utilisateur);
             } else
             {
-                Console.WriteLine("Le mec nul cette fois...");
                 Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
                 this.Modele = UtilisateursFactory.toModele(temp);
             }
-            
 
-            
-
-
-            Console.WriteLine("Fin du onParameterEnfant");
             await base.OnParametersSetAsync();
         }
 
         
         protected async Task modifierUtilisateur()
         {
-            Utilisateur temp = UtilisateursFactory.toUtilisateur(this.Modele);
-            await this.utilisateursDataService.MettreAJourUtilisateur(temp);
+            if (await this.Validations.ValidateAll())
+            {
+                Utilisateur temp = UtilisateursFactory.toUtilisateur(this.Modele);
 
+                if (this.Utilisateur.Pseudo != this.Modele.Pseudo)
+                {
+                    await this.utilisateursDataService.MettreAJourUtilisateur(this.Utilisateur, temp);
+                }
+                else
+                {
+                    await this.utilisateursDataService.MettreAJourUtilisateur(temp);
+                }
+                
+                this.NavigationManager.NavigateTo("/utilisateurs/liste");
+            }
+        }
+
+        protected async Task OnAnnulation()
+        {
             this.NavigationManager.NavigateTo("/utilisateurs/liste");
         }
     }

@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+﻿using Blazorise;
 using Microsoft.AspNetCore.Components;
 using VeraxShield.composants.formulaires.modeles;
 using VeraxShield.factories;
@@ -9,34 +9,37 @@ namespace VeraxShield.composants.formulaires
 {
     public partial class FormulaireAjout
     {
-        [Inject]
-        private NavigationManager NavigationManager { get; set; }
+        
+        [Parameter]
+        public Validations Validations {get; set;}
 
-        private FormulaireAjoutModele Modele { get; set; }
+        public FormulaireAjoutModele Modele {get; set;}
+
+        [Inject]
+        private NavigationManager NavigationManager {get; set;}
 
         [Inject]
         private IUtilisateursDataService utilisateursDataService { get; set; }
 
-        public FormulaireAjout()
-        {
-
-        }
 
         protected override async Task OnInitializedAsync()
         {
             this.Modele = new FormulaireAjoutModele();
-            this.Modele.IsBan = false;
-
             await base.OnInitializedAsync();
         }
 
-        public async void ajouterUtilisateur()
+        public async Task OnSubmit()
         {
-            Utilisateur nouvelUtilisateur = UtilisateursFactory.toUtilisateur(this.Modele);
-            await this.utilisateursDataService.AjouterUtilisateur(nouvelUtilisateur);
+            if (await this.Validations.ValidateAll())
+            {
+                Utilisateur nouvelUtilisateur = UtilisateursFactory.toUtilisateur(this.Modele);
+                await this.utilisateursDataService.AjouterUtilisateur(nouvelUtilisateur);
+                this.NavigationManager.NavigateTo("/utilisateurs/liste");
+            }           
+        }
 
-            //Console.WriteLine("Utilisateur bien ajouté !");
-
+        public async Task OnAnnulation()
+        {
             this.NavigationManager.NavigateTo("/utilisateurs/liste");
         }
     }
