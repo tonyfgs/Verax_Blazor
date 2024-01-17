@@ -29,10 +29,11 @@ namespace VeraxShield.composants.formulaires.modeles
         public String Mail { get; set; }
 
         [Required]
-        [RegularExpression("^[a-zA-Z0-9]+$", ErrorMessage = "Le pseudo doit contenir uniquement des caractères alphanumériques.")]
+        [RegularExpression("^[a-zA-Z0-9]+$", ErrorMessage = "Le mot de passe doit contenir uniquement des caractères alphanumériques.")]
         public String Mdp { get; set; }
 
         [Required]
+        [RoleExistant]
         public String Role { get; set; }
 
         [Required]

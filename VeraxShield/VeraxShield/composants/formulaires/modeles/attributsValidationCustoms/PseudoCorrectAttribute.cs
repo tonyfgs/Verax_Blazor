@@ -16,15 +16,10 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
 
             foreach (Utilisateur u in DatagridUtilisateurs.Utilisateurs)
             {
-                if (u.Pseudo == pseudo)
+                if (u.Pseudo == pseudo && pseudo != DatagridUtilisateurs.UtilisateurSelectionne.Pseudo)
                 {
-                    pseudoExisteDeja = true;
+                    return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
                 }
-            }
-
-            if (pseudoExisteDeja)
-            {
-                return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
             }
 
             return ValidationResult.Success;

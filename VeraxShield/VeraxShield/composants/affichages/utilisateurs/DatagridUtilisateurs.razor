@@ -8,7 +8,7 @@
 
 <DataGrid   TItem="Utilisateur"
             Data="@Utilisateurs"
-            @bind-SelectedRow="@utilisateurSelectionne"
+            @bind-SelectedRow="@UtilisateurSelectionne"
             Responsive
             ShowPager
             ShowPageSizes
@@ -91,7 +91,7 @@
 
 <div>
     <ModalSuppressionUtilisateur
-        utilisateur="@utilisateurSelectionne"
+        utilisateur="@UtilisateurSelectionne"
         @ref="Modal"
         modalFerme="fermetureModal" />
 </div>

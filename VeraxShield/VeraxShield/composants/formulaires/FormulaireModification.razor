@@ -71,6 +71,21 @@
         <div class="field-container">
             <Validation>
                 <Field Horizontal>
+                    <FieldLabel ColumnSize="ColumnSize.Is2">Role</FieldLabel>
+                    <FieldBody ColumnSize="ColumnSize.Is10">
+                        <TextEdit Placeholder="Entrez le role" @bind-Text="@Modele.Role">
+                            <Feedback>
+                                <ValidationError />
+                            </Feedback>
+                        </TextEdit>
+                    </FieldBody>
+                </Field>
+            </Validation>
+        </div>
+
+        <div class="field-container">
+            <Validation>
+                <Field Horizontal>
                     <FieldLabel ColumnSize="ColumnSize.Is2">Mot de passe</FieldLabel>
                     <FieldBody ColumnSize="ColumnSize.Is10">
                         <TextEdit Placeholder="Entrez votre mot de passe" @bind-Text="@Modele.Mdp">
