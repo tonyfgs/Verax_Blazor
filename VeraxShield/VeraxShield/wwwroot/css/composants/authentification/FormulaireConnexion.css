@@ -33,11 +33,15 @@
 }
 
 .btn-se-connecter {
-    background-color: darkblue;
+    background-color: #053679;
     color: white;
 }
+    .btn-se-connecter:hover, .btn-s-inscrire:hover {
+        background-color: #afc1db;
+        color: #053679;
+    }
 
-.btn-s-inscrire {
-    background-color: grey;
-    color: white;
-}
+    .btn-s-inscrire {
+        background-color: grey;
+        color: white;
+    }

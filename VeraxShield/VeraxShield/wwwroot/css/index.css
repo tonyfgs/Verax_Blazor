@@ -48,11 +48,17 @@ main {
     cursor: pointer;
 }
 
-/*Authorized
+    .btn-link:hover {
+        background-color: #afc1db;
+        color: #053679;
+    }
+
+
+    /*Authorized
     ---------------------------------------------------
 */
 
-.navbar {
+    .navbar {
     background-color: #053679;
 }
 
@@ -60,6 +66,10 @@ main {
     color: white;
     background-color: none;
 }
+
+    .btn-navbar:hover {
+        color: #afc1db;
+    }
 
 .home-center-box {
     background-color: white;
