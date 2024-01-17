@@ -1,6 +1,7 @@
 using Blazorise;
 using Microsoft.AspNetCore.Components;
 using VeraxShield.composants.formulaires.modeles;
+using VeraxShield.composants.formulaires.modeles.attributsValidationCustoms;
 using VeraxShield.factories;
 using VeraxShield.modele.utilisateurs;
 using VeraxShield.services.UtilisateursDataService;
@@ -25,10 +26,11 @@ namespace VeraxShield.composants.formulaires
 
         protected override async Task OnParametersSetAsync()
         {
-           
+           //PseudoCorrectAttribute.Initialiser(await this.utilisateursDataService.getAllUtilisateurs());
+
             if (this.Utilisateur != null)
             {
-                //Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
+                Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);
                 this.Modele = UtilisateursFactory.toModele(this.Utilisateur);
             } else
             {

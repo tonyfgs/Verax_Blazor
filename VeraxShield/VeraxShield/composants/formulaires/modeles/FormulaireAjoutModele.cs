@@ -1,4 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Components;
+using VeraxShield.composants.formulaires.modeles.attributsValidationCustoms;
+using VeraxShield.modele.utilisateurs;
+using VeraxShield.services.UtilisateursDataService;
 
 namespace VeraxShield.composants.formulaires.modeles
 {
@@ -6,8 +10,9 @@ namespace VeraxShield.composants.formulaires.modeles
     {
         [Required]
         [StringLength(20, ErrorMessage = "Le pseudo ne doit pas dépasser 20 caractères !")]
-        [RegularExpression("^[a-zA-Z0-9]+$", ErrorMessage = "Le pseudo doit contenir uniquement des caractères alphanumériques.")]
-        public String Pseudo { get; set; }
+        [RegularExpression("^[a-zA-Z0-9_]+$", ErrorMessage = "Le pseudo contient des caractères interdits.")]
+        // [PseudoCorrect]
+        public string Pseudo { get; set; }
 
         [Required]
         [StringLength(20, ErrorMessage = "Le nom ne doit pas dépasser 20 caractères !")]

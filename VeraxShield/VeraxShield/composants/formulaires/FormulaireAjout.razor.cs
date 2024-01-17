@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Components;
 using VeraxShield.composants.formulaires.modeles;
+using VeraxShield.composants.formulaires.modeles.attributsValidationCustoms;
 using VeraxShield.factories;
 using VeraxShield.modele.utilisateurs;
 using VeraxShield.services.UtilisateursDataService;
@@ -12,7 +13,7 @@ namespace VeraxShield.composants.formulaires
         [Inject]
         private NavigationManager NavigationManager { get; set; }
 
-        private FormulaireAjoutModele Modele { get; set; }
+        public FormulaireAjoutModele Modele { get; set; }
 
         [Inject]
         private IUtilisateursDataService utilisateursDataService { get; set; }
@@ -24,6 +25,7 @@ namespace VeraxShield.composants.formulaires
 
         protected override async Task OnInitializedAsync()
         {
+            //PseudoCorrectAttribute.Initialiser(await this.utilisateursDataService.getAllUtilisateurs());
             this.Modele = new FormulaireAjoutModele();
             this.Modele.IsBan = false;
 
