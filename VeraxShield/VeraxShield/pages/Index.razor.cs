@@ -20,9 +20,9 @@ namespace VeraxShield.pages
             NavigationManager.NavigateTo("/connexion");
         }
 
-        private async Task NavBar()
+        private void RetourVerax()
         {
-            NavigationManager.NavigateTo("/NavBar");
+            NavigationManager.NavigateTo("https://www.verax.com");
         }
     }
 }

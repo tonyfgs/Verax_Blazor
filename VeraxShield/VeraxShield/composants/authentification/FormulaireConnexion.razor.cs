@@ -23,6 +23,7 @@ namespace VeraxShield.composants.authentification
         protected override async Task OnInitializedAsync()
         {
             this.Requete = new RequeteConnexion();
+            await base.OnInitializedAsync();
         }
 
         public async Task OnSubmit()
@@ -39,6 +40,11 @@ namespace VeraxShield.composants.authentification
                     this.Erreur = ex.Message;
                 }
             }           
+        }
+
+        public async Task RedirectionInscription()
+        {
+            this.NavigationManager.NavigateTo("/inscription");
         }
     }  
 }

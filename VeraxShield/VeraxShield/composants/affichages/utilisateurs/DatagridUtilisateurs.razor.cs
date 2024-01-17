@@ -17,6 +17,9 @@ namespace VeraxShield.composants.affichages.utilisateurs
 		[Inject]
 		private NavigationManager NavigationManager { get; set; }
 
+		[Inject]
+		private DonneurEtat DonneurEtat {get; set;}
+
 		private Utilisateur? utilisateurSelectionne;
 
 		[Parameter]
@@ -70,13 +73,21 @@ namespace VeraxShield.composants.affichages.utilisateurs
 		public async Task onClickBoutonSuppression(String Pseudo)
 		{
 			this.utilisateurSelectionne = await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
-			await this.afficherModal();
+			if (this.DonneurEtat._utilisateurCourant.Pseudo != this.utilisateurSelectionne.Pseudo)
+			{
+				await this.afficherModal();
+			}
 		}
 
 		public async Task onClickBoutonModification(String Pseudo)
 		{
 			this.utilisateurSelectionne = await this.utilisateursDataService.getUtilisateurFromPseudo(Pseudo);
 			this.modifierUtilisateur();
+		}
+
+		public async Task boutonclick()
+		{
+			NavigationManager.NavigateTo("/utilisateurs/ajouter");
 		}
     }
 }

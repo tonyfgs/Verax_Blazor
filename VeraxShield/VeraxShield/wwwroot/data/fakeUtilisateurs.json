@@ -18,6 +18,15 @@
     "IsBan": true
   },
   {
+    "Pseudo": "Admin",
+    "Mail": "Admin.admin@admin.com",
+    "Nom": "Admin",
+    "Prenom": "Admin",
+    "Role": "admin",
+    "Mdp": "Admin",
+    "IsBan": false
+  },
+  {
     "Pseudo": "alice_jones",
     "Mail": "alice.jones@example.com",
     "Nom": "Jones",
