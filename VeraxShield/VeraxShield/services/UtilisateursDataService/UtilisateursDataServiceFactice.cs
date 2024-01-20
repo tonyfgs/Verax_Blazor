@@ -38,6 +38,7 @@ namespace VeraxShield.services.UtilisateursDataService
 			if (lUtilisateurs.Count == 0)
 			{
 				lUtilisateurs = await this.getUtilisateursFromJson(this.EmplacementJson);
+				
 				await this.saveUtilisateursLocalStorage(lUtilisateurs);
 
 				Console.WriteLine("--> Le contenu du local storage a été écrasé !");
