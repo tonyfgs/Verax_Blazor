@@ -19,6 +19,9 @@ namespace VeraxShield.composants.authentification
         private DonneurEtat DonneurEtat {get; set;}
 
         public String Erreur {get; set; }
+        
+        public bool showPassword = false;
+
 
         protected override async Task OnInitializedAsync()
         {
@@ -45,6 +48,11 @@ namespace VeraxShield.composants.authentification
         public async Task RedirectionInscription()
         {
             this.NavigationManager.NavigateTo("/inscription");
+        }
+
+        private void ToggleShowPassword()
+        {
+            showPassword = !showPassword;
         }
     }  
 }
