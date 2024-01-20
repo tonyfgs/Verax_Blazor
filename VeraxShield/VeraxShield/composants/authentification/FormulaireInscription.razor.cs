@@ -1,6 +1,8 @@
 using Blazorise;
 using Microsoft.AspNetCore.Components;
+using VeraxShield.composants.affichages.utilisateurs;
 using VeraxShield.composants.formulaires.modeles;
+using VeraxShield.services.UtilisateursDataService;
 
 namespace VeraxShield.composants.authentification
 {
@@ -18,11 +20,15 @@ namespace VeraxShield.composants.authentification
         [Inject]
         private DonneurEtat DonneurEtat {get; set;}
 
+        [Inject]
+        private IUtilisateursDataService UtilisateursDataService {get; set;}
+
         public String Erreur {get; set; }
 
         protected override async Task OnInitializedAsync()
         {
             this.Requete = new RequeteInscription();
+            DatagridUtilisateurs.Utilisateurs = await this.UtilisateursDataService.getAllUtilisateurs();
             await base.OnInitializedAsync();
         }
 
