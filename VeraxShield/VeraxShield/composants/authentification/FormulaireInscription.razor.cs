@@ -20,6 +20,11 @@ namespace VeraxShield.composants.authentification
 
         public String Erreur {get; set; }
 
+
+        
+        public bool showPassword = false;
+        public bool showPasswordConf = false;
+
         protected override async Task OnInitializedAsync()
         {
             this.Requete = new RequeteInscription();
@@ -38,6 +43,16 @@ namespace VeraxShield.composants.authentification
         public async Task OnAnnulation()
         {
             this.NavigationManager.NavigateTo("/connexion");
+        }
+
+        private void ToggleShowPassword()
+        {
+            showPassword = !showPassword;
+        }
+
+        private void ToggleShowPasswordConf()
+        {
+            showPasswordConf = !showPasswordConf;
         }
     }
 }

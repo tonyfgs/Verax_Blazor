@@ -35,7 +35,7 @@
                         <div class="input-group">
                             <TextEdit @bind-Text="@Requete.MotDePasse"
                                       Type="@(showPassword ? "text" : "password")"
-                                      Class="form-control" />
+                                      Class="form-control" Placeholder="Mot De Passe"/>
 
                             <span class="input-group-btn">
                                 <button class="btn btn-default" type="button" @onclick="ToggleShowPassword">
