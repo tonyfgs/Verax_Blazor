@@ -18,6 +18,7 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
             {
                 if (u.Pseudo == pseudo && pseudo != DatagridUtilisateurs.UtilisateurSelectionne.Pseudo)
                 {
+                    Console.WriteLine("u-Select pseudo : " + DatagridUtilisateurs.UtilisateurSelectionne.Pseudo);
                     return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
                 }
             }

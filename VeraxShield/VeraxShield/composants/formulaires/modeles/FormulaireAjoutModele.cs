@@ -11,7 +11,7 @@ namespace VeraxShield.composants.formulaires.modeles
         [Required]
         [StringLength(20, ErrorMessage = "Le pseudo ne doit pas dépasser 20 caractères !")]
         [RegularExpression("^[a-zA-Z0-9_]+$", ErrorMessage = "Le pseudo contient des caractères interdits.")]
-        [PseudoCorrect]
+        // [PseudoCorrect]
         public string Pseudo { get; set; }
 
         [Required]
