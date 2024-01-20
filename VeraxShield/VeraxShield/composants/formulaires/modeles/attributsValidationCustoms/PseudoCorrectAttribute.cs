@@ -16,10 +16,23 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
 
             foreach (Utilisateur u in DatagridUtilisateurs.Utilisateurs)
             {
-                if (u.Pseudo == pseudo && pseudo != DatagridUtilisateurs.UtilisateurSelectionne.Pseudo)
+
+                if ((u.Pseudo == pseudo))
                 {
-                    Console.WriteLine("u-Select pseudo : " + DatagridUtilisateurs.UtilisateurSelectionne.Pseudo);
-                    return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
+                    if (DatagridUtilisateurs.UtilisateurSelectionne == null) {
+                        return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
+                    }
+
+                    if (DatagridUtilisateurs.UtilisateurSelectionne != null)
+                    {
+                        if (u.Pseudo != DatagridUtilisateurs.UtilisateurSelectionne.Pseudo)
+                        {
+                            return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
+                        }
+                    }
+                            
+
+                    
                 }
             }
 
