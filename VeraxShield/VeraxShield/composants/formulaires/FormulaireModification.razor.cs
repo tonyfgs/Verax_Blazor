@@ -42,8 +42,14 @@ namespace VeraxShield.composants.formulaires
         
         protected async Task modifierUtilisateur()
         {
+
+
             if (await this.Validations.ValidateAll())
             {
+                if (this.Modele.Mdp == null)
+                {
+                    this.Modele.Mdp = Utilisateur.Mdp;
+                }
                 Utilisateur temp = UtilisateursFactory.toUtilisateur(this.Modele);
 
                 if (this.Utilisateur.Pseudo != this.Modele.Pseudo)

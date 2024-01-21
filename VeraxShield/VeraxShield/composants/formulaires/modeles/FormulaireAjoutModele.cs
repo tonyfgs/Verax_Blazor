@@ -28,7 +28,6 @@ namespace VeraxShield.composants.formulaires.modeles
         [EmailAddress(ErrorMessage = "Veuillez entrer une adresse email valide.")]
         public String Mail { get; set; }
 
-        [Required]
         [RegularExpression("^[a-zA-Z0-9]+$", ErrorMessage = "Le mot de passe doit contenir uniquement des caractères alphanumériques.")]
         public String Mdp { get; set; }
 
@@ -51,7 +50,7 @@ namespace VeraxShield.composants.formulaires.modeles
 
         public FormulaireAjoutModele()
         {
-
+            Mdp = null;
         }
     }
 }
