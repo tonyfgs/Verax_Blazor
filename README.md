@@ -16,7 +16,7 @@ VeraxShield est une application web avancée développée avec Blazor, représen
 - **Notifications et Suivis des Actions** : Envoie des notifications sur les différentes actions des modérateurs afin pour assurer une meilleure gestion du système.
 
 ### Objectif du Projet
-L'objectif principal de VeraxShield est de fournir une plateforme centralisée pour la gestion et le contrôle administratif du système Verax. En rationalisant les processus administratifs et en offrant une vue d'ensemble claire des opérations, VeraxShield vise à augmenter l'efficacité, réduire les coûts opérationnels et améliorer la prise de décision stratégique au sein de l'organisation.
+L'objectif principal de VeraxShield est de fournir une plateforme centralisée pour la gestion et le contrôle administratif du système Verax, en rationalisant les processus administratifs et en offrant une vue d'ensemble claire des opérations.
 
 
 ## Installation et Configuration
