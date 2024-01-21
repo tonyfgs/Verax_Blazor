@@ -26,21 +26,35 @@ L'objectif principal de VeraxShield est de fournir une plateforme centralisée p
 4. Lancez le projet depuis Visual Studio.
 
 
-## Equipe de développement
+<h2 align="center">VeraxShield</h2>
 
-<a href="https://codefirst.iut.uca.fr/git/louis.laborie">
-  <img src="img/Louis.png" width="100" height="80" title="Louis Laborie"/>
-</a>
-<a href="https://codefirst.iut.uca.fr/git/shana.cascarra">
-  <img src="img/Shana.png" width="50" height="50" title="Shana Cascarra"/>
-</a>
-
-<a href="https://codefirst.iut.uca.fr/git/jean.marcillac">
-  <img src="img/Jean.png" width="50" height="50" title="Jean Marcillac"/>
-</a>
-<a href="https://codefirst.iut.uca.fr/git/tony.fages">
-  <img src="img/Tony.png" width="50" height="50" title="Tony Fages"/>
-</a>
-<a href="https://codefirst.iut.uca.fr/git/noa.sillard">
-  <img src="img/Noa.png" width="50" height="50" title="Noa Sillard"/>
-</a>
+<p align="center">
+  <a href="https://codefirst.iut.uca.fr/git/louis.laborie">
+    <img src="img/Louis.png" width="100" height="80" title="Louis Laborie" alt="Louis Laborie"/><br>
+    Louis Laborie
+  </a>
+</p>
+<p align="center">
+  <a href="https://codefirst.iut.uca.fr/git/shana.cascarra">
+    <img src="img/Shana.png" width="50" height="50" title="Shana Cascarra" alt="Shana Cascarra"/><br>
+    Shana Cascarra
+  </a>
+</p>
+<p align="center">
+  <a href="https://codefirst.iut.uca.fr/git/jean.marcillac">
+    <img src="img/Jean.png" width="50" height="50" title="Jean Marcillac" alt="Jean Marcillac"/><br>
+    Jean Marcillac
+  </a>
+</p>
+<p align="center">
+  <a href="https://codefirst.iut.uca.fr/git/tony.fages">
+    <img src="img/Tony.png" width="50" height="50" title="Tony Fages" alt="Tony Fages"/><br>
+    Tony Fages
+  </a>
+</p>
+<p align="center">
+  <a href="https://codefirst.iut.uca.fr/git/noa.sillard">
+    <img src="img/Noa.png" width="50" height="50" title="Noa Sillard" alt="Noa Sillard"/><br>
+    Noa Sillard
+  </a>
+</p>
