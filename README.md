@@ -26,22 +26,22 @@ L'objectif principal de VeraxShield est de fournir une plateforme centralisée p
 4. Lancez le projet depuis Visual Studio.
 
 
-<h2 align="center">VeraxShield</h2>
+<h2 align="center">Equipe de Développement</h2>
+<p align="center" >
 
-<a href="https://codefirst.iut.uca.fr/git/louis.laborie">
+<a href="https://codefirst.iut.uca.fr/git/louis.laborie"  style="margin-right: 20px;">
   <img src="img/Louis.png" width="50" height="50" title="Louis Laborie" alt="Louis Laborie"/>
 </a>
-<a href="https://codefirst.iut.uca.fr/git/shana.cascarra">
+<a href="https://codefirst.iut.uca.fr/git/shana.cascarra" style="margin-right: 20px;">
   <img src="img/Shana.png" width="50" height="50" title="Shana Cascarra" alt="Shana Cascarra"/>
 </a>
-<a href="https://codefirst.iut.uca.fr/git/jean.marcillac">
+<a href="https://codefirst.iut.uca.fr/git/jean.marcillac" style="margin-right: 20px;">
   <img src="img/Jean.png" width="50" height="50" title="Jean Marcillac" alt="Jean Marcillac"/>
 </a>
-<a href="https://codefirst.iut.uca.fr/git/tony.fages">
+<a href="https://codefirst.iut.uca.fr/git/tony.fages" style="margin-right: 20px;">
   <img src="img/Tony.png" width="50" height="50" title="Tony Fages" alt="Tony Fages"/>
 </a>
-<a href="https://codefirst.iut.uca.fr/git/noa.sillard">
+<a href="https://codefirst.iut.uca.fr/git/noa.sillard" style="margin-right: 20px;">
   <img src="img/Noa.png" width="50" height="50" title="Noa Sillard" alt="Noa Sillard"/>
 </a>
-
-### Louis   Shana    Jean     Tony    Noa
+<p>
