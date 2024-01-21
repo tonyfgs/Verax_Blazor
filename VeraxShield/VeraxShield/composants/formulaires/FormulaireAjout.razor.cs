@@ -31,6 +31,11 @@ namespace VeraxShield.composants.formulaires
         {
             if (await this.Validations.ValidateAll())
             {
+                if(this.Modele.Mdp == null)
+                {
+                    this.Modele.Mdp = this.Modele.Pseudo;
+                }
+
                 Utilisateur nouvelUtilisateur = UtilisateursFactory.toUtilisateur(this.Modele);
                 await this.utilisateursDataService.AjouterUtilisateur(nouvelUtilisateur);
                 this.NavigationManager.NavigateTo("/utilisateurs/liste");
