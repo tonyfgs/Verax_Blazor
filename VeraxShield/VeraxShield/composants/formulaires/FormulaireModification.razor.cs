@@ -26,8 +26,6 @@ namespace VeraxShield.composants.formulaires
 
         protected override async Task OnParametersSetAsync()
         {
-           //PseudoCorrectAttribute.Initialiser(await this.utilisateursDataService.getAllUtilisateurs());
-
             if (this.Utilisateur != null)
             {
                 Utilisateur temp = new Utilisateur(" ", " ", " ", " ", " ", " ", true);

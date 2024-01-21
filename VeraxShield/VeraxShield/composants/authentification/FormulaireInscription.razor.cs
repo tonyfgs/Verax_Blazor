@@ -24,14 +24,13 @@ namespace VeraxShield.composants.authentification
         private IUtilisateursDataService UtilisateursDataService {get; set;}
 
         public String Erreur {get; set; }
-
-
-        
-        public bool showPassword = false;
-        public bool showPasswordConf = false;
+        public bool showPassword {get; set;}
+        public bool showPasswordConf {get; set;}
 
         protected override async Task OnInitializedAsync()
         {
+            this.showPassword = false;
+            this.showPasswordConf = false;
             this.Requete = new RequeteInscription();
             DatagridUtilisateurs.Utilisateurs = await this.UtilisateursDataService.getAllUtilisateurs();
             await base.OnInitializedAsync();

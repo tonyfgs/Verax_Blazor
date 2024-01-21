@@ -9,6 +9,7 @@ namespace VeraxShield.pages
 
         [Inject]
         private NavigationManager NavigationManager {get; set;}
+
          private async Task SeDeconnecter()
         {
             await DonneurEtat.Deconnexion();

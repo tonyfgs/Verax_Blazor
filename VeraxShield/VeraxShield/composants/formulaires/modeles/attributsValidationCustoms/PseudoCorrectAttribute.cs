@@ -8,7 +8,6 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
 {
     public class PseudoCorrectAttribute : ValidationAttribute
     {
-
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
             bool pseudoExisteDeja = false;
@@ -16,7 +15,6 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
 
             foreach (Utilisateur u in DatagridUtilisateurs.Utilisateurs)
             {
-
                 if ((u.Pseudo == pseudo))
                 {
                     if (DatagridUtilisateurs.UtilisateurSelectionne == null) {

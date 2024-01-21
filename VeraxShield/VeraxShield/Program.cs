@@ -13,18 +13,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
-// Ajout du client http par d�faut :
+
 builder.Services.AddHttpClient();
 
-// Ajout du service de gestion des utilisateurs :
-// On le met scoped, car c'est comme �a qu'est le service du localStorage alors sinon �a marche pas...
+// Service factice :
 builder.Services.AddScoped<IUtilisateursDataService, UtilisateursDataServiceFactice>();
+
+// Utilisation de l'api :
 //builder.Services.AddScoped<IUtilisateursDataService, UtilisateursDataServiceApi>();
 
-// Ajout du service pour le Blazored LocalStorage :
 builder.Services.AddBlazoredLocalStorage();
 
-// Ajout de Blazorise :
 builder.Services
     .AddBlazorise(options =>
     {
@@ -33,7 +32,6 @@ builder.Services
     .AddBootstrapProviders()
     .AddFontAwesomeIcons();
 
-// Ajout de services pour l'authenfication :
 builder.Services.AddOptions();
     builder.Services.AddAuthorizationCore();
     builder.Services.AddScoped<DonneurEtat>();

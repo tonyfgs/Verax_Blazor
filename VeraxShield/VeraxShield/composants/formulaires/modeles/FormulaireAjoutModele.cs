@@ -51,12 +51,7 @@ namespace VeraxShield.composants.formulaires.modeles
 
         public FormulaireAjoutModele()
         {
-            //Pseudo = "temporairementVide";
-            //Nom = "temporairementVide";
-            //Prenom = "temporairementVide";
-            //Mail = "temporairementVide";
-            //Mdp = "temporairementVide";
-            //IsBan = true;
+
         }
     }
 }

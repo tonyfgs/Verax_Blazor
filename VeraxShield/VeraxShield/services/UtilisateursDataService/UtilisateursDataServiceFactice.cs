@@ -38,24 +38,15 @@ namespace VeraxShield.services.UtilisateursDataService
 			if (lUtilisateurs.Count == 0)
 			{
 				lUtilisateurs = await this.getUtilisateursFromJson(this.EmplacementJson);
-				// Cette boucle permet de hach les mdp des user du json
+
                 foreach (var user in lUtilisateurs)
                 {
                     var motDePasseClair = user.Mdp;
-                    // Hach du mot de passe
                     user.Mdp = BCrypt.Net.BCrypt.HashPassword(motDePasseClair);
-                    System.Console.WriteLine(user);
-
-
                 }
 
-                System.Console.WriteLine(lUtilisateurs);
-
                 await this.saveUtilisateursLocalStorage(lUtilisateurs);
-
-				Console.WriteLine("--> Le contenu du local storage a été écrasé !");
 			}
-
 
             return lUtilisateurs;
 		}
@@ -118,9 +109,7 @@ namespace VeraxShield.services.UtilisateursDataService
 		private async Task<List<Utilisateur>> getUtilisateursFromLocalStorage()
 		{
 			List<Utilisateur> utilisateursFromLocalStorage = null;
-
 			var data = await _localStorage.GetItemAsync<Utilisateur[]>(EmplacementLocalStorage);
-			//utilisateursFromLocalStorage = data.ToList();
 
 			if (data == null)
 			{

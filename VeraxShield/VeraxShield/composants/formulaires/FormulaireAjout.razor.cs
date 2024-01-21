@@ -21,7 +21,6 @@ namespace VeraxShield.composants.formulaires
         [Inject]
         private IUtilisateursDataService utilisateursDataService { get; set; }
 
-
         protected override async Task OnInitializedAsync()
         {
             this.Modele = new FormulaireAjoutModele();
