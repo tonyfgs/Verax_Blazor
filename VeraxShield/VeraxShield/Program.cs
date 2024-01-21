@@ -19,6 +19,7 @@ builder.Services.AddHttpClient();
 // Ajout du service de gestion des utilisateurs :
 // On le met scoped, car c'est comme �a qu'est le service du localStorage alors sinon �a marche pas...
 builder.Services.AddScoped<IUtilisateursDataService, UtilisateursDataServiceFactice>();
+//builder.Services.AddScoped<IUtilisateursDataService, UtilisateursDataServiceApi>();
 
 // Ajout du service pour le Blazored LocalStorage :
 builder.Services.AddBlazoredLocalStorage();

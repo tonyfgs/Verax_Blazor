@@ -8,7 +8,6 @@ namespace VeraxShield.services.UtilisateursDataService
 
 		public Task SaveAllUtilisateurs(List<Utilisateur> list);
 
-		public Task resetDataUtilisateurs();
 		public Task AjouterUtilisateur(Utilisateur u);
 
 		public Task SupprimerUtilisateur(Utilisateur u);

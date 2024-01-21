@@ -30,9 +30,6 @@ namespace VeraxShield.composants.formulaires.modeles.attributsValidationCustoms
                             return new ValidationResult("Le pseudo existe deja, choississez en un autre.");
                         }
                     }
-                            
-
-                    
                 }
             }
 

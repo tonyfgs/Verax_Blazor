@@ -12,7 +12,11 @@ namespace VeraxShield.factories
                 modele.Nom,
                 modele.Prenom,
                 modele.Role,
+
+                // ici hash 
                 modele.Mdp,
+
+                
                 modele.Mail,
                 modele.IsBan);
 
@@ -25,23 +29,16 @@ namespace VeraxShield.factories
             temp.Pseudo = u.Pseudo;
             temp.Nom = u.Nom;
             temp.Prenom = u.Prenom;
+
+            // ici dehash 
             temp.Mdp = u.Mdp;
+
+
             temp.Role = u.Role;
             temp.Mail = u.Mail;
             temp.IsBan = u.IsBan;
 
             return temp;
-        }
-
-        // public static Utilisateur toUtilisateur(UtilisateurCourant appUtilisateur)
-        // {
-        //     return new Utilisateur(appUtilisateur.Pseudo, appUtilisateur.Nom, appUtilisateur.Prenom,
-        //         appUtilisateur.Roles[0], appUtilisateur.MotDePasse, appUtilisateur.Mail, false);
-        // }
-
-        public static AppUtilisateur toAppUtilisateur(Utilisateur u)
-        {
-            return new AppUtilisateur(u.Pseudo, u.Nom, u.Prenom, u.Mail, u.Mdp, u.Role);
         }
     }    
 }

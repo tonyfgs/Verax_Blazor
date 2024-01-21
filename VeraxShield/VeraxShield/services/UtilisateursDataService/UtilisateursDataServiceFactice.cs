@@ -60,15 +60,6 @@ namespace VeraxShield.services.UtilisateursDataService
             return lUtilisateurs;
 		}
 
-		public async Task resetDataUtilisateurs()
-		{
-            List<Utilisateur> lUtilisateurs = new List<Utilisateur>();
-            lUtilisateurs = await this.getUtilisateursFromJson(this.EmplacementJson);
-            await this.saveUtilisateursLocalStorage(lUtilisateurs);
-
-			Console.WriteLine("Local storage reset !");
-        }
-
 		public async Task SaveAllUtilisateurs(List<Utilisateur> list)
 		{
 			await this.saveUtilisateursLocalStorage(list);
@@ -84,23 +75,15 @@ namespace VeraxShield.services.UtilisateursDataService
 		public async Task SupprimerUtilisateur(Utilisateur u)
 		{
             List<Utilisateur> data = await this.getAllUtilisateurs();
-
-            foreach (Utilisateur temp in data)
-            {
-                Console.WriteLine(" - d : " + temp.Pseudo);
-            }
-
             int index = -1;
 
-			foreach(Utilisateur temp in data)
+			foreach(Utilisateur utilisateurTemporaire in data)
 			{
-				if (temp.Pseudo == u.Pseudo)
+				if (utilisateurTemporaire.Pseudo == u.Pseudo)
 				{
-					index = data.IndexOf(temp);
+					index = data.IndexOf(utilisateurTemporaire);
 				}
 			}
-
-            Console.WriteLine("Index : " + index);
 
             if (index != -1)
 			{
@@ -108,15 +91,6 @@ namespace VeraxShield.services.UtilisateursDataService
 			}          
 
             await this.SaveAllUtilisateurs(data);
-
-			Console.WriteLine("L'utilisateur " + u.Pseudo + "supprimé !");
-
-			data = await this.getAllUtilisateurs();
-
-            foreach (Utilisateur temp in data)
-			{
-				Console.WriteLine(temp.Pseudo);
-			}
         }
 
 		public async Task MettreAJourUtilisateur(Utilisateur u)
@@ -162,29 +136,19 @@ namespace VeraxShield.services.UtilisateursDataService
 
         public async Task<Utilisateur> getUtilisateurFromPseudo(String pseudo)
 		{
-			Console.WriteLine("Passage dans le getFromPseudo...");
 			List<Utilisateur> utilisateurs = await this.getAllUtilisateurs();
-			Utilisateur temp = null;
+			Utilisateur utilisateurTemporaire = null;
 
 			foreach (Utilisateur u in utilisateurs)
 			{
 				if (u.Pseudo == pseudo)
 				{
-					temp = u;
+					utilisateurTemporaire = u;
 				}
 			}
 
-			if (temp == null)
-			{
-				Console.WriteLine("Aucun u. par pseudo trouve...");
-			} else
-			{
-				Console.WriteLine("Utilisateur trouvé : " + temp.Pseudo);
-			}
-
-			return temp;
+			return utilisateurTemporaire;
 		}
-
 
         private async Task saveUtilisateursLocalStorage(List<Utilisateur> lUtilisateurs)
 		{
