@@ -29,7 +29,7 @@ L'objectif principal de VeraxShield est de fournir une plateforme centralisée p
 ## Equipe de développement
 
 <a href="https://codefirst.iut.uca.fr/git/louis.laborie">
-  <img src="img/Louis.png" width="100" height="50" title="Louis Laborie"/>
+  <img src="img/Louis.png" width="100" height="80" title="Louis Laborie"/>
 </a>
 <a href="https://codefirst.iut.uca.fr/git/shana.cascarra">
   <img src="img/Shana.png" width="50" height="50" title="Shana Cascarra"/>
