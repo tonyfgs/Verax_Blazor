@@ -29,5 +29,18 @@ L'objectif principal de VeraxShield est de fournir une plateforme centralisée p
 ## Equipe de développement
 
 <a href="https://codefirst.iut.uca.fr/git/louis.laborie">
-  <img src="img/Louis.png" width="50" height="50" alt="dev1" title="Louis Laborie"/>
+  <img src="img/Louis.png" width="50" height="50" title="Louis Laborie"/>
+</a>
+<a href="https://codefirst.iut.uca.fr/git/shana.cascarra">
+  <img src="img/Shana.png" width="50" height="50" title="Shana Cascarra"/>
+</a>
+
+<a href="https://codefirst.iut.uca.fr/git/jean.marcillac">
+  <img src="img/Jean.png" width="50" height="50" title="Jean Marcillac"/>
+</a>
+<a href="https://codefirst.iut.uca.fr/git/tony.fages">
+  <img src="img/Tony.png" width="50" height="50" title="Tony Fages"/>
+</a>
+<a href="https://codefirst.iut.uca.fr/git/noa.sillard">
+  <img src="img/Tony.png" width="50" height="50" title="Noa Sillard"/>
 </a>
