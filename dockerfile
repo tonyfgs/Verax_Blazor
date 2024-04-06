@@ -16,7 +16,7 @@ RUN dotnet restore "VeraxShield/VeraxShield.csproj"
 # Copier le reste des fichiers
 COPY . .
 
-WORKDIR "/src/VeraxShield"
+WORKDIR "/src/VeraxShield/VeraxShield"
 RUN dotnet build "VeraxShield.csproj" -c Release -o /app/build
 
 # Troisième étape : Publier l'application
