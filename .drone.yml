@@ -13,7 +13,7 @@ steps:
       dockerfile: dockerfile
       context: .
       registry: hub.codefirst.iut.uca.fr
-      repo: hub.codefirst.iut.uca.fr/louis.laborie/sae_2A_blazor
+      repo: hub.codefirst.iut.uca.fr/louis.laborie/sae_2a_blazor
       username:
         from_secret: SECRET_REGISTRY_USERNAME
       password:
