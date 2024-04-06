@@ -10,7 +10,7 @@ steps:
   - name: docker-build-and-push
     image: plugins/docker
     settings:
-      dockerfile: dockerfile
+      dockerfile: VeraxShield/dockerfile
       context: VeraxShield
       registry: hub.codefirst.iut.uca.fr
       repo: hub.codefirst.iut.uca.fr/louis.laborie/sae_2A_blazor
