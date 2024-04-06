@@ -11,7 +11,7 @@ steps:
     image: plugins/docker
     settings:
       dockerfile: VeraxShield/dockerfile
-      context: VeraxShield
+      context: .
       registry: hub.codefirst.iut.uca.fr
       repo: hub.codefirst.iut.uca.fr/louis.laborie/sae_2A_blazor
       username:
