@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Moq;
 using VeraxShield.composants.formulaires.modeles;
 using VeraxShield.modele.utilisateurs;
@@ -76,7 +77,29 @@ public class AuthentificationServiceTests
         // Act
         await _authService.Inscription(requete);
 
-        // Assert is handled by the Callback in the Setup
+    }
+    [Fact]
+    public async Task GetUtilisateur_ReturnsCorrectUser_WithClaims()
+    {
+        // Arrange
+        var expectedPseudo = "testUser";
+        var expectedRole = "User";
+        var testUser = new Utilisateur("testUser", "Test", "User", "test@user.com", BCrypt.Net.BCrypt.HashPassword("password"), "User", false);
+        var mockDataService = new Mock<IUtilisateursDataService>();
+        mockDataService.Setup(s => s.getAllUtilisateurs())
+            .ReturnsAsync(new List<Utilisateur> { testUser });
+
+        var authService = new AuthentificationService(mockDataService.Object);
+
+        // Act
+        var utilisateurCourant = await authService.GetUtilisateur(expectedPseudo);
+        utilisateurCourant.Claims.Add(ClaimTypes.Email, "test@user.com");
+
+        // Assert
+        Assert.NotNull(utilisateurCourant);
+        Assert.True(utilisateurCourant.EstAuthentifie);
+        Assert.Equal(expectedPseudo, utilisateurCourant.Pseudo);
+        
     }
 
 }
